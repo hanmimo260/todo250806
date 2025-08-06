@@ -317,6 +317,26 @@ header h1 {
     margin-right: 2px;
 }
 
+.calendar-task-text {
+    font-size: 12px;
+    color: #6c5ce7;
+    background: rgba(108, 92, 231, 0.08);
+    border-radius: 4px;
+    margin-bottom: 2px;
+    padding: 1px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.calendar-task-more {
+    font-size: 11px;
+    color: #636e72;
+    margin-top: 2px;
+    text-align: right;
+}
+
 /* 모달 스타일 */
 .modal {
     display: none;

@@ -280,7 +280,6 @@ function renderCalendar() {
         dayTasks.className = 'calendar-day-tasks';
         
         // 해당 날짜의 할 일들 가져오기 (parseDateString 사용)
-        const dateString = formatDate(date);
         const dayTasksList = tasks.filter(task => {
             const taskDateObj = parseDateString(task.date);
             return taskDateObj.getFullYear() === date.getFullYear() &&
@@ -288,13 +287,22 @@ function renderCalendar() {
                    taskDateObj.getDate() === date.getDate();
         });
         
+        // 최대 3개까지 표시, 그 이상이면 "외 n개"로 표시
         if (dayTasksList.length > 0) {
-            dayTasksList.forEach(task => {
-                const taskDot = document.createElement('span');
-                taskDot.className = 'task-dot';
-                taskDot.title = task.text;
-                dayTasks.appendChild(taskDot);
+            const maxShow = 3;
+            dayTasksList.slice(0, maxShow).forEach(task => {
+                const taskText = document.createElement('div');
+                taskText.className = 'calendar-task-text';
+                taskText.textContent = task.text;
+                taskText.title = task.text;
+                dayTasks.appendChild(taskText);
             });
+            if (dayTasksList.length > maxShow) {
+                const more = document.createElement('div');
+                more.className = 'calendar-task-more';
+                more.textContent = `외 ${dayTasksList.length - maxShow}개`;
+                dayTasks.appendChild(more);
+            }
         }
         
         dayDiv.appendChild(dayNumber);
